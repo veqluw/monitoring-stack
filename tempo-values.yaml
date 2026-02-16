@@ -1,0 +1,35 @@
+  deploymentMode: SingleBinary
+
+  tempo:
+    auth_enabled: false
+
+    commonConfig:
+      replication_factor: 1
+
+    storage:
+      trace:
+        backend: local
+        local:
+          path: /var/tempo/traces
+
+    receivers:
+      otlp:
+        protocols:
+          grpc: {}
+          http: {}
+
+  singleBinary:
+    replicas: 1
+
+  service:
+    type: ClusterIP
+
+  metricsGenerator:
+    enabled: false
+
+  traces:
+    otlp:
+      http:
+        enabled: true
+      grpc:
+        enabled: true
